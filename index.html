@@ -100,12 +100,12 @@ h1 {
 
 /* ---------- machine ---------- */
 .machine {
-  --mw: min(88vw, 45vh, 360px);
-  --mw: min(88vw, 45dvh, 360px);
+  --mw: min(88vw, 41vh, 360px);
+  --mw: min(88vw, 41dvh, 360px);
   position: relative;
   flex: none;
   width: var(--mw);
-  aspect-ratio: 770 / 1080;
+  aspect-ratio: 770 / 1230;
 }
 
 .parts {
@@ -124,7 +124,7 @@ h1 {
   left: 0;
   top: 0;
   width: 100%;
-  height: 54.6%;
+  height: 47.94%;
   overflow: hidden;
   z-index: 1;
 }
@@ -207,22 +207,44 @@ h1 {
 .machine.shake { animation: shake .16s linear infinite; }
 .machine.shake .crank-bar { animation: spin .5s linear infinite; transform-box: fill-box; transform-origin: center; }
 
-/* capsule that pops out and opens */
-.winner {
+/* capsule that rolls out of the outlet */
+.chute {
   position: absolute;
-  left: 50%;
-  top: 27.7%;
-  width: 30%;
-  aspect-ratio: 1;
-  margin: -15% 0 0 -15%;
-  z-index: 2;
-  opacity: 0;
+  left: 34.8%;
+  top: 70.73%;
+  width: 30.4%;
+  height: 24.88%;
+  z-index: 4;
   pointer-events: none;
-  transform: scale(.3);
-  filter: drop-shadow(0 4px 6px rgba(120, 80, 150, .3));
+  clip-path: inset(0 -60% -120% -60%); /* hides it only above the outlet's top edge */
 }
 
-.winner.pop { opacity: 1; animation: winnerPop .55s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+.roll {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 44%;
+  aspect-ratio: 1;
+  margin-left: -22%;
+  opacity: 0;
+  transform: translateY(-115%);
+  filter: drop-shadow(0 2px 3px rgba(120, 80, 150, .3));
+}
+
+.roll .half, .winner .half { overflow: hidden; }
+
+/* the same capsule, carried to the middle of the screen and opened */
+.winner {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(42vw, 24dvh, 170px);
+  aspect-ratio: 1;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(120, 80, 150, .3));
+}
 
 .half {
   position: absolute;
@@ -641,11 +663,6 @@ h1 {
 }
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-@keyframes winnerPop {
-  0% { transform: scale(.3) rotate(-50deg); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: scale(1) rotate(0); opacity: 1; }
-}
 @keyframes openTop {
   0% { transform: translate(0, 0) rotate(0); opacity: 1; }
   100% { transform: translate(-30%, -90%) rotate(-35deg); opacity: 0; }
@@ -691,7 +708,7 @@ h1 {
       <div class="half bot"></div>
       <div class="half top"></div>
     </div>
-    <svg class="parts" viewBox="0 140 770 1080" aria-hidden="true">
+    <svg class="parts" viewBox="0 140 770 1230" aria-hidden="true">
       <defs>
         <linearGradient id="gBase" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#efe2ee"/>
@@ -717,19 +734,19 @@ h1 {
         </linearGradient>
       </defs>
 
-      <ellipse cx="385" cy="1206" rx="350" ry="12" fill="rgba(120,80,150,.18)"/>
+      <ellipse cx="385" cy="1356" rx="350" ry="12" fill="rgba(120,80,150,.18)"/>
 
       <!-- base -->
-      <path d="M88,742 L682,742 C690,830 735,960 748,1074 L22,1074 C35,960 80,830 88,742 Z" fill="url(#gBase)" stroke="#d9c4de" stroke-width="3"/>
-      <path d="M88,742 L682,742 C690,830 735,960 748,1074 L22,1074 C35,960 80,830 88,742 Z" fill="url(#gShade)"/>
+      <path d="M88,742 L682,742 C692,860 737,1020 748,1224 L22,1224 C33,1020 78,860 88,742 Z" fill="url(#gBase)" stroke="#d9c4de" stroke-width="3"/>
+      <path d="M88,742 L682,742 C692,860 737,1020 748,1224 L22,1224 C33,1020 78,860 88,742 Z" fill="url(#gShade)"/>
       <rect x="62" y="716" width="646" height="28" rx="14" fill="url(#gBase)" stroke="#d9c4de" stroke-width="3"/>
-      <rect x="18" y="1062" width="734" height="152" rx="50" fill="url(#gBase)" stroke="#d9c4de" stroke-width="3"/>
-      <rect x="18" y="1062" width="734" height="152" rx="50" fill="url(#gShade)"/>
+      <rect x="18" y="1212" width="734" height="152" rx="50" fill="url(#gBase)" stroke="#d9c4de" stroke-width="3"/>
+      <rect x="18" y="1212" width="734" height="152" rx="50" fill="url(#gShade)"/>
 
       <!-- outlet -->
-      <rect x="237" y="985" width="296" height="205" rx="26" fill="url(#gBase)" stroke="#d9c4de" stroke-width="3"/>
-      <rect x="268" y="1010" width="234" height="70" rx="10" fill="url(#gHole)"/>
-      <path d="M268,1080 L502,1080 L522,1156 L248,1156 Z" fill="#f4eaf3" stroke="#d9c4de" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="237" y="985" width="296" height="355" rx="26" fill="url(#gBase)" stroke="#d9c4de" stroke-width="3"/>
+      <rect x="268" y="1010" width="234" height="190" rx="12" fill="url(#gHole)"/>
+      <path d="M268,1200 L502,1200 L522,1276 L248,1276 Z" fill="#f4eaf3" stroke="#d9c4de" stroke-width="3" stroke-linejoin="round"/>
 
       <!-- pink button -->
       <circle cx="265" cy="880" r="98" fill="#fff7fa" stroke="#e6c8da" stroke-width="4"/>
@@ -749,6 +766,12 @@ h1 {
       <path d="M435,800 Q500,758 569,790" fill="none" stroke="#ff77aa" stroke-width="10" stroke-linecap="round"/>
       <polygon points="584,798 568,773 554,802" fill="#ff77aa" stroke="#ff77aa" stroke-width="4" stroke-linejoin="round"/>
     </svg>
+    <div class="chute" aria-hidden="true">
+      <div class="roll" id="roll">
+        <div class="half bot"></div>
+        <div class="half top"></div>
+      </div>
+    </div>
   </div>
 
   <button class="draw" id="draw" type="button"><span id="drawLabel">ガチャを引く</span></button>
@@ -875,7 +898,8 @@ h1 {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var choice = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
 
-  var dome = $('glass'), winner = $('winner'), machine = $('machine');
+  var dome = $('glass'), winner = $('winner'), machine = $('machine'), roll = $('roll');
+  document.body.appendChild(winner); // keep it steady while the page shakes
   var btn = $('draw'), label = $('drawLabel');
   var overlay = $('overlay'), card = $('card'), again = $('again');
   var busy = false;
@@ -1385,6 +1409,51 @@ h1 {
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
 
+  // the capsule drops into the outlet from above, bounces, and rolls out toward you
+  var ROLL_END_Y = 132, ROLL_END_S = 1.12;
+  function rollOut() {
+    roll.style.opacity = 1;
+    var fall = 'cubic-bezier(.55, 0, 1, .45)', settle = 'cubic-bezier(.23, 1, .32, 1)';
+    var a = roll.animate([
+      { transform: 'translateY(-115%) rotate(-40deg)', easing: fall },
+      { transform: 'translateY(84%) rotate(30deg)', offset: .36, easing: settle },
+      { transform: 'translateY(62%) rotate(50deg)', offset: .48, easing: fall },
+      { transform: 'translateY(84%) rotate(70deg)', offset: .58, easing: 'cubic-bezier(.4, 0, .2, 1)' },
+      { transform: 'translateY(' + ROLL_END_Y + '%) scale(' + ROLL_END_S + ') rotate(340deg)' }
+    ], { duration: 1150, fill: 'forwards' });
+    setTimeout(function () { Snd.pop(); }, 1150 * 0.36);
+    return a.finished;
+  }
+
+  // the same capsule floats in a small arc to the middle of the screen
+  function flyToCenter() {
+    var ws = winner.offsetWidth, cx = innerWidth / 2, cy = innerHeight / 2;
+    function place(x, y, sc, rot) {
+      return 'translate(' + (x - ws / 2) + 'px,' + (y - ws / 2) + 'px) scale(' + sc + ') rotate(' + rot + 'deg)';
+    }
+    if (reduce) {
+      Snd.pop();
+      return winner.animate([
+        { opacity: 0, transform: place(cx, cy, 0.95, 0) },
+        { opacity: 1, transform: place(cx, cy, 1, 0) }
+      ], { duration: 200, fill: 'forwards' }).finished;
+    }
+    var r = roll.getBoundingClientRect();
+    var sx = r.left + r.width / 2, sy = r.top + r.height / 2;
+    var s0 = roll.offsetWidth * ROLL_END_S * (machine.getBoundingClientRect().width / machine.offsetWidth) / ws;
+    var px = (sx + cx) / 2 + Math.min(80, innerWidth * 0.18), py = (sy + cy) / 2; // curve control point
+    var frames = [];
+    for (var i = 0; i <= 10; i++) {
+      var t = i / 10, u = 1 - t;
+      var x = u * u * sx + 2 * u * t * px + t * t * cx;
+      var y = u * u * sy + 2 * u * t * py + t * t * cy;
+      frames.push({ opacity: 1, transform: place(x, y, s0 + (1 - s0) * t, -20 + 380 * t) });
+    }
+    roll.getAnimations().forEach(function (a) { a.cancel(); });
+    roll.style.opacity = 0;
+    return winner.animate(frames, { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' }).finished;
+  }
+
   async function draw() {
     if (busy) return;
     busy = true;
@@ -1416,10 +1485,13 @@ h1 {
     machine.classList.remove('shake');
     pile();
 
-    winner.style.setProperty('--c', f.ultra ? RAINBOW : f.color);
-    winner.className = 'winner pop';
-    Snd.pop();
-    await sleep(reduce ? 200 : 650);
+    var col = f.ultra ? RAINBOW : f.color;
+    winner.style.setProperty('--c', col);
+    roll.style.setProperty('--c', col);
+    winner.className = 'winner';
+    if (!reduce) await rollOut();
+    await flyToCenter();
+    await sleep(reduce ? 100 : 220);
     var origin = centerOf(winner);
     winner.classList.add('open');
     Snd.open();
@@ -1443,6 +1515,7 @@ h1 {
       startRain();
     }
     winner.className = 'winner';
+    winner.getAnimations().forEach(function (a) { a.cancel(); });
     label.textContent = 'ガチャを引く';
     btn.disabled = false;
     busy = false;
