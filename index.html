@@ -218,11 +218,11 @@ h1 {
   z-index: 2;
   opacity: 0;
   pointer-events: none;
-  transform: scale(0);
+  transform: scale(.3);
   filter: drop-shadow(0 4px 6px rgba(120, 80, 150, .3));
 }
 
-.winner.pop { opacity: 1; animation: winnerPop .6s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+.winner.pop { opacity: 1; animation: winnerPop .55s cubic-bezier(.2, 1.5, .4, 1) forwards; }
 
 .half {
   position: absolute;
@@ -256,8 +256,8 @@ h1 {
 }
 
 .winner.open .burst { animation: burst .7s ease-out forwards; }
-.winner.open .top { animation: openTop .6s ease-in forwards; }
-.winner.open .bot { animation: openBot .6s ease-in forwards; }
+.winner.open .top { animation: openTop .5s cubic-bezier(.23, 1, .32, 1) forwards; }
+.winner.open .bot { animation: openBot .5s cubic-bezier(.23, 1, .32, 1) forwards; }
 
 /* ---------- main button ---------- */
 .draw {
@@ -277,6 +277,7 @@ h1 {
   cursor: pointer;
   touch-action: manipulation;
   animation: breathe 2.2s ease-in-out infinite;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), box-shadow 120ms cubic-bezier(.23, 1, .32, 1);
 }
 
 .draw:active:not(:disabled) {
@@ -551,6 +552,7 @@ h1 {
   letter-spacing: .06em;
   cursor: pointer;
   touch-action: manipulation;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), box-shadow 120ms cubic-bezier(.23, 1, .32, 1);
 }
 
 .again:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
@@ -640,8 +642,9 @@ h1 {
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 @keyframes winnerPop {
-  0% { transform: scale(0) rotate(-50deg); }
-  100% { transform: scale(1) rotate(0); }
+  0% { transform: scale(.3) rotate(-50deg); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
 }
 @keyframes openTop {
   0% { transform: translate(0, 0) rotate(0); opacity: 1; }
